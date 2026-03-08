@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Reminder {
+  id                String   @id @default(uuid())
+  task              String
+  scheduledAt       DateTime
+  status            String   @default("PENDING")
+  whatsappMessageId String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model CronJob {
+  id             String   @id @default(uuid())
+  cronExpression String
+  actionKey      String
+  description    String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ExecutionLog {
+  id         String   @id @default(uuid())
+  toolName   String
+  parameters String
+  result     String?
+  status     String   @default("SUCCESS")
+  executedAt DateTime @default(now())
+}
